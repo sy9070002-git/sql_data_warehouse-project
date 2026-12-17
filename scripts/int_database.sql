@@ -9,30 +9,37 @@ Script Purpose:
 	
 */
 
-USE master;
-GO
 
--- Drop and recreate the 'DataWarehouse' database
-IF EXISTS (SELECT 1 FROM sys.databases WHERE name = 'DataWarehouse')
-BEGIN
-    ALTER DATABASE DataWarehouse SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-    DROP DATABASE DataWarehouse;
-END;
-GO
+-- ==========================================
+-- 1. Drop existing databases
+-- ==========================================
 
--- Create the 'DataWarehouse' database
-CREATE DATABASE DataWarehouse;
-GO
+DROP DATABASE IF EXISTS bronze;
+DROP DATABASE IF EXISTS silver;
+DROP DATABASE IF EXISTS gold;
+DROP DATABASE IF EXISTS datawarehouse;
 
-USE DataWarehouse;
-GO
 
--- Create Schemas
-CREATE SCHEMA bronze;
-GO
+-- ==========================================
+-- 2. Create Data Warehouse database
+-- ==========================================
 
-CREATE SCHEMA silver;
-GO
+CREATE DATABASE datawarehouse;
 
-CREATE SCHEMA gold;
-GO
+USE datawarehouse;
+
+
+-- ==========================================
+-- 3. Create Bronze, Silver and Gold databases
+-- ==========================================
+
+CREATE DATABASE bronze;
+CREATE DATABASE silver;
+CREATE DATABASE gold;
+
+
+-- ==========================================
+-- 4. Verify databases
+-- ==========================================
+
+SHOW DATABASES;
