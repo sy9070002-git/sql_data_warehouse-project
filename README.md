@@ -91,6 +91,14 @@ tests/
 └── gold_quality_checks.sql
 datasets/
 └── placeholder
+├── source_crm/
+│   ├── cust_info.csv
+│   ├── prd_info.csv
+│   └── sales_details.csv
+└── source_erp/
+    ├── CUST_AZ12.csv
+    ├── LOC_A101.csv
+    └── PX_CAT_G1V2.csv
 ```
 
 ## Running the Project
